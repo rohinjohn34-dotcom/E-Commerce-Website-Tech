@@ -1,0 +1,121 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechZone | Electronics Store</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<script src="{% static 'js/script.js' %}"></script>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">Tech<span>Zone.</span></div>
+
+    <form class="search" action="{% url 'search_products' %}" method="GET">
+    <input
+        type="text"
+        name="q"
+        class="search-box"
+        placeholder="Search electronics..."
+    >
+    <button type="submit" class="search-btn">Search</button>
+</form>
+
+    <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#products">Products</a>
+    {% if user.is_authenticated %}
+        <span>Welcome, {{ user.username }}</span>
+        <a href="{% url 'logout' %}">Logout</a>
+    {% else %}
+        <a href="{% url 'login' %}">Login</a>
+    {% endif %}
+        <a href="#">🛒 Cart</a>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <p class="tagline">NEXT GENERATION TECHNOLOGY</p>
+        <h1>Upgrade Your<br>Digital Lifestyle.</h1>
+        <p>Discover the latest smartphones, laptops and gadgets at amazing prices.</p>
+        <button>Shop Now →</button>
+    </div>
+
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=900"
+             alt="Electronics collection">
+    </div>
+</section>
+
+
+<!-- Categories -->
+<section class="categories">
+    <h2>Shop By Category</h2>
+
+    <div class="category-grid">
+
+        <a href="{% url 'category_products' 'Smartphones' %}" class="category">
+            📱
+            <h3>Smartphones</h3>
+        </a>
+
+        <a href="{% url 'category_products' 'Laptops' %}" class="category">
+            💻
+            <h3>Laptops</h3>
+        </a>
+
+        <a href="{% url 'category_products' 'Headphones' %}" class="category">
+            🎧
+            <h3>Headphones</h3>
+        </a>
+
+        <a href="{% url 'category_products' 'Smart Watches' %}" class="category">
+            ⌚
+            <h3>Smart Watches</h3>
+        </a>
+
+    </div>
+</section>
+
+
+<!-- Products -->
+<section class="products" id="products">
+    <h2>Featured Products</h2>
+    <p class="subtitle">Explore our latest electronics collection</p>
+
+    <div class="product-grid">
+    {% for product in products %}
+        <a href="{% url 'product_detail' product.id %}" class="product-card">
+
+            {% if product.image %}
+                <img src="{{ product.image }}" alt="{{ product.name }}">
+            {% endif %}
+
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.description }}</p>
+            <p class="price">₹{{ product.price }}</p>
+
+            <button type="button">Add to Cart</button>
+
+        </a>
+    {% empty %}
+        <p>No products available.</p>
+    {% endfor %}
+</div>
+
+</section>
+
+<footer>
+    <h2>TechZone.</h2>
+    <p>Your Technology Shopping Destination.</p>
+    <p>© 2026 TechZone. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

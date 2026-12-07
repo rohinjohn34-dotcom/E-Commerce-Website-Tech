@@ -1,0 +1,36 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ category_name }} | TechZone</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<h1 style="text-align:center; margin:30px;">
+    {{ category_name }}
+</h1>
+
+<div class="product-grid">
+
+    {% for product in products %}
+        <a href="{% url 'product_detail' product.id %}" class="product-card">
+
+            {% if product.image %}
+                <img src="{{ product.image }}" alt="{{ product.name }}">
+            {% endif %}
+
+            <h3>{{ product.name }}</h3>
+            <p>₹{{ product.price }}</p>
+
+        </a>
+    {% empty %}
+        <p>No products available in this category.</p>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
