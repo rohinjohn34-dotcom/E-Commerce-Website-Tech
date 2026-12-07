@@ -30,6 +30,7 @@ DEBUG = True
 
 ALLOWED_HOSTS = [
     'e-commerce-website-1-i5vr.onrender.com',
+    'e-commerce-website-tech.onrender.com',
     'localhost',
     '127.0.0.1',
 ]
