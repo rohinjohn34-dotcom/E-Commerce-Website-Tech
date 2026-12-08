@@ -15,7 +15,7 @@ SECRET_KEY = os.environ.get(
     'django-insecure-local-development-key'
 )
 
-DEBUG = os.environ.get('DEBUG', 'True').lower() == 'true'
+DEBUG = os.environ.get('DEBUG', 'False').lower() == 'true'
 
 ALLOWED_HOSTS = [
     'e-commerce-website-1-i5vr.onrender.com',
@@ -87,11 +87,10 @@ WSGI_APPLICATION = 'techzone.wsgi.application'
 # Render hosting = TiDB Cloud
 
 if os.environ.get('DB_HOST'):
-
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.mysql',
-            'NAME': os.environ.get('DB_NAME', 'techzone_db'),
+            'NAME': os.environ.get('DB_NAME'),
             'USER': os.environ.get('DB_USER'),
             'PASSWORD': os.environ.get('DB_PASSWORD'),
             'HOST': os.environ.get('DB_HOST'),
@@ -103,9 +102,7 @@ if os.environ.get('DB_HOST'):
             },
         }
     }
-
 else:
-
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.mysql',
@@ -119,7 +116,6 @@ else:
             },
         }
     }
-
 
 # PASSWORD VALIDATION
 
